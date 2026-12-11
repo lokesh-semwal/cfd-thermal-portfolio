@@ -68,10 +68,10 @@
 
 - **Objective:** Model the transient dynamic behavior of a Continuous Stirred-Tank Reactor (CSTR) by solving coupled first-order ordinary differential equations for reactant concentration (dC<sub>A</sub>/dt) and reactor temperature (dT/dt).
 - **Methodology:** Constructed block-diagram integrators in Simulink for both component mass balance with first-order reaction kinetics (V = 380, F = 200, C<sub>A,feed</sub> = 10, k = 3) and non-isothermal energy balance (T<sub>feed</sub> = 250, Q<sub>gen</sub> = 30, ρ = 600, C<sub>p</sub> = 2) over t ∈ [0, 10].
-
+- 
 | Transient Concentration Response C<sub>A</sub>(t) | Transient Reactor Temperature Response T(t) |
 | :---: | :---: |
-| ![CSTR Kinetics Response](images/03_cstr_kinetics_response.png) | ![CSTR Temperature Response](images/03_cstr_temp_response.png) |
+| ![CSTR Kinetics Response](images/kinetics.png) | ![CSTR Temperature Response](images/Temperature.png) |
 
 - **Simulink Models:** [`Temperature_251CH027.slx`](cstr-simulink/Temperature_251CH027.slx) • [`Kinetics.slx`](cstr-simulink/Kinetics.slx)
 
