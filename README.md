@@ -11,7 +11,7 @@
 
 | Category | Tools & Subjects |
 | :--- | :--- |
-| **CFD & CAD** | ANSYS Fluent, ANSYS DesignModeler, ANSYS Meshing (Near-Wall Inflation Layers, Conjugate Heat Transfer) |
+| **CFD & CAD** | ANSYS Fluent, ANSYS DesignModeler, ANSYS Meshing (Conformal CHT Meshing, Sweep & Quad-Dominant Methods, Near-Wall Inflation Layers) |
 | **Modeling & Programming** | MATLAB, Simulink, Python (NumPy, Matplotlib), C++ (STL), DWSIM |
 | **Core Coursework** | Transport Phenomena, Momentum Transfer, Chemical Engineering Thermodynamics, Particulate Technology, Numerical Methods |
 
@@ -19,19 +19,33 @@
 
 ## Featured Projects
 
-### 1. Designing a Nature-Inspired Liquid Cooling System for EV Batteries *(Ongoing: Nov 2026 – Feb 2027)*
-**Tools:** ANSYS DesignModeler, ANSYS Meshing, ANSYS Fluent  
-**Team:** Lokesh Semwal, Diya Ameena | **Mentors:** Abhishek Mahato, Pranjali Vishwakarma (ISTE NITK – Catalyst SIG)
+### 1. Nature-Inspired Liquid Cooling System for EV Batteries *(Ongoing: Nov 2026 – Feb 2027)*
+**Tools:** ANSYS DesignModeler, ANSYS Meshing, ANSYS Fluent (2026 R1 Student)  
+**Team:** Lokesh Semwal, Diya Ameena | **Mentors:** Abhishek Mahato, Pranjali Vishwakarma (ISTE NITK – Catalyst SIG)  
+**Review Deck:** [Baseline CFD Progress Review (PDF)](ev-battery-cooling/EV_Cooling_Baseline_CFD_Review.pdf)  
+**Reference Paper:** Benabdelaziz et al., *"Novel external cooling solution for electric vehicle battery pack,"* Energy Reports (2020)
 
-- **Problem:** Conventional straight and serpentine EV cold plates experience rising coolant temperatures along extended flow paths, leading to localized cell hot spots and high pumping-power penalties.
-- **Objective:** Design and benchmark biomimetic liquid-cooling geometries inspired by **leaf venation** (branching micro/mini-channels) and **fish-gill structures** against a conventional serpentine cold-plate baseline to maintain uniform battery temperatures (ΔT < 5 °C) while minimizing pressure drop (ΔP).
-- **Current Progress:** Completed literature review and vertical baseline cold-plate CAD modeling (`166 mm × 205 mm` plate, `4.2 mm` casing, `7.2 mm` cell thickness, 15-turn serpentine channel path) in ANSYS DesignModeler; currently progressing through baseline meshing, conjugate heat transfer setup, and biomimetic channel benchmarking.
+- **Problem:** Li-ion EV battery packs generate high heat during operation and fast charging; uneven cooling leads to localized hotspots, accelerated degradation, and thermal runaway risk.
+- **Objective:** Benchmark a conventional vertical serpentine cold-plate baseline against biomimetic **leaf-venation** and **fish-gill** cooling geometries to maintain uniform battery temperatures (ΔT < 5 °C) while minimizing pressure drop (ΔP).
+- **Case 1 (Baseline) Setup & Solver Notes:** Built a 3D conjugate heat transfer (CHT) assembly (`166 mm × 205 mm` plate, `4.2 mm` aluminum casing, `7.2 mm` battery cell, 15-pass vertical serpentine channel with 14 U-bends and inlet/outlet extensions). Meshed using Sweep and Quad-Dominant controls to **99,915 nodes / 550,022 elements**, and solved with the **standard k-ε** turbulence model, volumetric battery heat source of **22,500 W/m³**, and **300 K** coolant inlet. Used steady-to-transient initialization, **Energy URF = 0.6**, and a 300 K floor to stabilize mesh-induced temperature spikes; energy residuals converged to ~4×10⁻⁹ over 1,300 iterations.
 
-| Design Case | Geometry Concept | Simulation Status |
-| :--- | :--- | :---: |
-| **Case 1 (Baseline)** | Conventional Vertical Serpentine Cold Plate | CAD Complete · Meshing & Fluent Setup |
-| **Case 2 (Biomimetic)** | Leaf-Venation Branching Channel Plate | Scheduled |
-| **Case 3 (Biomimetic)** | Fish-Gill-Inspired Channel Plate | Scheduled |
+| Performance Metric | Case 1: Baseline Serpentine | Case 2: Leaf-Venation | Case 3: Fish-Gill |
+| :--- | :---: | :---: | :---: |
+| **Pressure Drop (ΔP)** | **4.46 kPa (4,459 Pa)** | *Scheduled* | *Scheduled* |
+| **Battery Peak Temp (T<sub>max</sub>)** | **300.35 K (27.20 °C)** | *Scheduled* | *Scheduled* |
+| **Battery Uniformity (ΔT)** | **0.21 K** (300.15 – 300.35 K) | *Scheduled* | *Scheduled* |
+| **Coolant Temp Rise (ΔT<sub>fluid</sub>)** | **0.30 K** (300.00 – 300.30 K) | *Scheduled* | *Scheduled* |
+| **Status** | **Complete** | *In Progress* | *Scheduled* |
+
+- **Key Takeaway & Next Steps:** The baseline keeps battery ΔT well below the < 5 °C target at 22.5 kW/m³, but the 14 repeated 180° bends impose a **4.46 kPa** pressure penalty. Next iterations will test higher fast-charging C-rate heat loads, refine mesh skewness with near-wall inflation layers, and compare leaf-venation and fish-gill designs under identical boundary conditions.
+
+| 3D Serpentine Cold-Plate Assembly (DesignModeler) | Conformal Mesh (99,915 Nodes · 550,022 Elements) |
+| :---: | :---: |
+| ![Vertical Serpentine CAD](images/01_ev_serpentine_cad.png) | ![Baseline CHT Mesh](images/01_ev_serpentine_mesh.png) |
+
+| Scaled Residuals vs. Iterations (k-ε, Energy URF = 0.6) | Coolant Channel Total Temperature Contour (300.15 – 300.33 K) |
+| :---: | :---: |
+| ![Scaled Residuals](images/01_ev_residuals.png) | ![Coolant Total Temperature Contour](images/01_ev_temp_contour.png) |
 
 ---
 
@@ -68,7 +82,7 @@
 
 - **Objective:** Model the transient dynamic behavior of a Continuous Stirred-Tank Reactor (CSTR) by solving coupled first-order ordinary differential equations for reactant concentration (dC<sub>A</sub>/dt) and reactor temperature (dT/dt).
 - **Methodology:** Constructed block-diagram integrators in Simulink for both component mass balance with first-order reaction kinetics (V = 380, F = 200, C<sub>A,feed</sub> = 10, k = 3) and non-isothermal energy balance (T<sub>feed</sub> = 250, Q<sub>gen</sub> = 30, ρ = 600, C<sub>p</sub> = 2) over t ∈ [0, 10].
-- 
+
 | Transient Concentration Response C<sub>A</sub>(t) | Transient Reactor Temperature Response T(t) |
 | :---: | :---: |
 | ![CSTR Kinetics Response](images/kinetics.png) | ![CSTR Temperature Response](images/Temperature.png) |
